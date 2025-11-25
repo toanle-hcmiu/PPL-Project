@@ -1,0 +1,19 @@
+{
+  "name": "musicdsl-mvp",
+  "version": "0.1.0",
+  "description": "Browser-based music DSL parser, renderer, and player",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "tone": "^14.7.77",
+    "vexflow": "^4.2.3"
+  },
+  "devDependencies": {
+    "vite": "^5.0.0"
+  }
+}
+

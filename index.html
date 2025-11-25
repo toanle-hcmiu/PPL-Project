@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MusicDSL - Browser-Based Music Notation</title>
+  <link rel="stylesheet" href="/src/styles.css">
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1>MusicDSL Editor</h1>
+      <p class="subtitle">Write music in simple text format - Render - Play</p>
+    </header>
+    
+    <main class="container">
+      <div class="editor-panel">
+        <div class="panel-header">
+          <h2>DSL Editor</h2>
+          <div class="examples-selector">
+            <label for="example-select">Load Example:</label>
+            <select id="example-select">
+              <option value="">-- Select Example --</option>
+            </select>
+          </div>
+        </div>
+        <textarea id="dsl-editor" spellcheck="false"></textarea>
+        <div class="controls">
+          <button id="render-btn" class="btn btn-primary">🎼 Render</button>
+          <button id="play-btn" class="btn btn-success" disabled>▶️ Play</button>
+          <button id="stop-btn" class="btn btn-danger" disabled>⏹️ Stop</button>
+          <div class="control-group">
+            <label for="tempo-control">Tempo:</label>
+            <input type="range" id="tempo-control" min="40" max="240" value="120" step="5">
+            <span id="tempo-value">120 BPM</span>
+          </div>
+        </div>
+        <div id="status-bar" class="status-bar"></div>
+      </div>
+      
+      <div class="notation-panel">
+        <div class="panel-header">
+          <h2>Music Notation</h2>
+          <div class="export-controls">
+            <button id="export-svg-btn" class="btn btn-small" disabled>💾 SVG</button>
+            <button id="export-png-btn" class="btn btn-small" disabled>🖼️ PNG</button>
+            <button id="export-pdf-btn" class="btn btn-small" disabled>📄 PDF</button>
+            <button id="export-midi-btn" class="btn btn-small" disabled>🎹 MIDI</button>
+          </div>
+        </div>
+        <div id="score-metadata" class="score-metadata" style="display: none;">
+          <div class="metadata-title" id="meta-title">Untitled</div>
+          <div class="metadata-composer" id="meta-composer"></div>
+          <div class="metadata-info">
+            <span id="meta-tempo"></span>
+            <span id="meta-meter"></span>
+            <span id="meta-key"></span>
+            <span id="meta-instrument"></span>
+          </div>
+        </div>
+        <div id="notation-output" class="notation-output"></div>
+      </div>
+    </main>
+    
+    <footer>
+      <p>MusicDSL MVP - Powered by VexFlow & Tone.js</p>
+    </footer>
+  </div>
+  
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
+
